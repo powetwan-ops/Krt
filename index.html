@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LuminaGlass AI • iOS 26 Liquid Glass Media Enhancer by banzz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-blur: 28px;
+      --accent: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.45);
+      --glass-tint: rgba(255, 255, 255, 0.08);
+      --orb-1: rgba(56, 189, 248, 0.48);
+      --orb-2: rgba(168, 85, 247, 0.44);
+      --orb-3: rgba(244, 63, 94, 0.34);
+      --orb-4: rgba(16, 185, 129, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #05070e;
+      color: #f8fafc;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Animated Aurora Orbs Behind Glass for True Refraction */
+    .aurora-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #0b1124 0%, #05070e 75%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.85;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -60px;
+      left: -40px;
+      background: var(--orb-1);
+      animation: floatOrb1 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      top: 18%;
+      right: -80px;
+      background: var(--orb-2);
+      animation: floatOrb2 18s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      bottom: 8%;
+      left: 8%;
+      background: var(--orb-3);
+      animation: floatOrb3 16s ease-in-out infinite alternate;
+    }
+
+    .orb-4 {
+      width: 280px;
+      height: 280px;
+      bottom: -40px;
+      right: 12%;
+      background: var(--orb-4);
+      animation: floatOrb1 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(65px, 55px, 0) scale(1.16); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-70px, 60px, 0) scale(0.92); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); }
+      100% { transform: translate3d(55px, -65px, 0) scale(1.14); }
+    }
+
+    /* Authentic iOS 26 Liquid Glass Material */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.17) 0%,
+        var(--glass-tint) 48%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      backdrop-filter: blur(var(--glass-blur)) saturate(210%) contrast(108%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(210%) contrast(108%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.12),
+        inset 1px 0 1px rgba(255, 255, 255, 0.18),
+        0 18px 42px -10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    /* Interactive Specular Sheen Layer */
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(255, 255, 255, 0.24),
+        transparent 60%
+      );
+      opacity: 0.75;
+    }
+
+    .liquid-pill {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      backdrop-filter: blur(20px) saturate(190%);
+      -webkit-backdrop-filter: blur(20px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+        0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-pill:active {
+      transform: scale(0.95);
+    }
+
+    .liquid-pill-active {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.74) 100%
+      );
+      color: #060913 !important;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        inset 0 1.5px 1px #ffffff,
+        0 0 22px var(--accent-glow),
+        0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .liquid-dock {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.07) 50%,
+        rgba(255, 255, 255, 0.15) 100%
+      );
+      backdrop-filter: blur(32px) saturate(230%) contrast(110%);
+      -webkit-backdrop-filter: blur(32px) saturate(230%) contrast(110%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+        0 20px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Sliding Glass Indicator inside Dockbar */
+    #dock-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc(25% - 6px);
+      border-radius: 20px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.7),
+        0 0 20px var(--accent-glow);
+      transition: transform 0.36s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+    }
+
+    /* iOS Liquid Glass Sliders */
+    input[type="range"].glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e2e8f0 70%, #cbd5e1 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.45),
+        0 0 14px var(--accent-glow);
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    input[type="range"].glass-slider::-webkit-slider-thumb:active {
+      transform: scale(1.22);
+    }
+
+    input[type="range"].glass-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 14px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    /* iOS Glass Toggle Switch */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+      transition: 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 2px;
+      bottom: 2px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .ios-switch input:checked + .ios-slider {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Subtle Transparency Grid for Canvas Stage */
+    .checker-glass {
+      background-color: rgba(8, 12, 24, 0.55);
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-sky-400/30">
+
+  <!-- Animated Aurora Refraction Background -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+  </div>
+
+  <!-- Floating Glass Toast Banner -->
+  <div id="toast-box" class="pointer-events-none fixed top-4 left-1/2 z-50 -translate-x-1/2 -translate-y-2 transform opacity-0 transition-all duration-300">
+    <div class="liquid-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-2xl">
+      <span class="h-2 w-2 rounded-full" style="background: var(--accent); box-shadow: 0 0 8px var(--accent);"></span>
+      <span id="toast-msg">LuminaGlass AI Siap</span>
+    </div>
+  </div>
+
+  <!-- Floating Capsule Top Header -->
+  <header class="sticky top-2.5 z-30 mx-auto w-[95%] max-w-4xl">
+    <div class="liquid-glass flex items-center justify-between rounded-full px-3.5 py-2">
+      <div class="flex items-center gap-2.5">
+        <div class="liquid-pill flex h-9 w-9 items-center justify-center rounded-full">
+          <svg class="h-4 w-4 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm font-extrabold tracking-tight text-white">LuminaGlass AI</h1>
+            <span class="rounded-full border border-white/25 bg-white/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white/90">iOS 26</span>
+          </div>
+          <p class="text-[10px] font-medium text-white/65">by banzz • Real Pixel Engine</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="header-res-pill" class="hidden sm:inline-flex items-center rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white/85">
+          Siap Upload
+        </span>
+        <label for="media-input" class="liquid-pill flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20">
+          <svg class="h-3.5 w-3.5 accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Media</span>
+        </label>
+        <input id="media-input" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Glass Workspace -->
+  <main class="relative z-10 mx-auto flex w-[95%] max-w-4xl flex-1 flex-col gap-3.5 pb-28 pt-3">
+
+    <!-- Liquid Glass Media Viewport Stage -->
+    <section id="stage-card" class="liquid-glass flex w-full flex-col items-center justify-center rounded-[30px] p-3 sm:p-4">
+
+      <!-- Empty Upload Dropzone -->
+      <div id="empty-dropzone" class="flex min-h-[270px] w-full cursor-pointer flex-col items-center justify-center rounded-[22px] border border-dashed border-white/30 bg-white/[0.04] p-6 text-center transition hover:border-white/50 hover:bg-white/[0.08]">
+        <div class="liquid-pill mb-3.5 flex h-14 w-14 items-center justify-center rounded-2xl">
+          <svg class="h-7 w-7 accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+          </svg>
+        </div>
+        <h2 class="text-base font-bold text-white">Tarik atau Pilih Foto / Video</h2>
+        <p class="mt-1 max-w-xs text-xs text-white/70">Rasio asli media (9:16, 16:9, 1:1, 4:5) otomatis dipertahankan tanpa crop paksa.</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2.5">
+          <button type="button" id="btn-trigger-upload" class="liquid-pill-active rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95">
+            Buka Galeri / File
+          </button>
+          <button type="button" id="btn-load-sample" class="liquid-pill rounded-full px-4 py-2 text-xs font-semibold text-white hover:bg-white/20">
+            Uji Gambar HD
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Media Preview Wrapper -->
+      <div id="preview-wrapper" class="hidden w-full flex-col items-center justify-center">
+        <!-- HUD Resolution & Aspect Ratio Bar -->
+        <div id="hud-info-bar" class="mb-2.5 flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] backdrop-blur-md">
+          <div class="flex items-center gap-2">
+            <span id="badge-media-type" class="rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-slate-950">FOTO</span>
+            <span id="badge-aspect-ratio" class="font-semibold text-white">Rasio 16:9</span>
+          </div>
+          <div class="flex items-center gap-1.5 font-mono text-[11px] text-white/85">
+            <span id="hud-orig-dim">0×0</span>
+            <span class="accent-text">→</span>
+            <span id="hud-target-dim" class="font-bold accent-text">0×0</span>
+          </div>
+        </div>
+
+        <!-- Exact Aspect-Ratio Locked Canvas Container -->
+        <div id="canvas-stage" class="checker-glass relative mx-auto overflow-hidden rounded-[22px] border border-white/30 shadow-[0_14px_34px_rgba(0,0,0,0.6)] select-none touch-none">
+          <!-- Enhanced Output Canvas -->
+          <canvas id="enhanced-canvas" class="block h-full w-full object-contain"></canvas>
+
+          <!-- Original Before Canvas Layer -->
+          <div id="before-clip-layer" class="pointer-events-none absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+            <canvas id="original-canvas" class="block h-full w-full object-contain"></canvas>
+          </div>
+
+          <!-- Glass Comparison Labels -->
+          <span id="label-before" class="pointer-events-none absolute top-2.5 left-2.5 rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md">
+            ASLI
+          </span>
+          <span id="label-after" class="pointer-events-none absolute top-2.5 right-2.5 rounded-full border border-white/30 bg-black/45 px-2.5 py-1 text-[10px] font-bold accent-text backdrop-blur-md">
+            HD AI
+          </span>
+
+          <!-- Interactive Liquid Glass Split Handle -->
+          <div id="split-divider" class="absolute top-0 bottom-0 z-20 w-[2px] cursor-ew-resize bg-white/90 shadow-[0_0_14px_rgba(255,255,255,0.95)]" style="left: 50%;">
+            <div class="liquid-pill absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 text-white shadow-xl">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" transform="rotate(90 12 12)" />
+              </svg>
+            </div>
+          </div>
+
+          <video id="source-video" playsinline muted loop crossorigin="anonymous" class="hidden"></video>
+        </div>
+
+        <!-- Liquid Glass Video Scrubber Controls -->
+        <div id="video-controls" class="mt-2.5 hidden w-full items-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2 backdrop-blur-lg">
+          <button type="button" id="btn-play-pause" class="liquid-pill-active flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+            <svg id="icon-play" class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="hidden h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <span id="video-time" class="shrink-0 font-mono text-[11px] font-semibold text-white/90">00:00 / 00:00</span>
+          <input id="video-seek" type="range" min="0" max="100" step="0.1" value="0" class="glass-slider flex-1" />
+          <button type="button" id="btn-mute" class="liquid-pill flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white">
+            <svg id="icon-muted" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" /></svg>
+            <svg id="icon-unmuted" class="hidden h-4 w-4 accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liquid Glass Controls Container -->
+    <section id="controls-card" class="liquid-glass rounded-[30px] p-4 sm:p-5">
+
+      <!-- TAB 0: STUDIO (AI Auto-Enhance & Tone Presets) -->
+      <div id="panel-studio" class="tab-panel space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Studio AI Restorasi</h3>
+            <p class="text-[11px] text-white/65">Analisis histogram luminance & penajaman 1-ketukan</p>
+          </div>
+          <button type="button" id="btn-auto-ai" class="liquid-pill-active flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+            <span>AI Auto-Enhance</span>
+          </button>
+        </div>
+
+        <!-- Glass Preset Capsules -->
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <button type="button" data-preset="crystal" class="preset-btn liquid-pill rounded-2xl py-2.5 text-xs font-bold text-white hover:bg-white/20">Crystal HD</button>
+          <button type="button" data-preset="vivid" class="preset-btn liquid-pill rounded-2xl py-2.5 text-xs font-bold text-white hover:bg-white/20">Vivid HDR</button>
+          <button type="button" data-preset="portrait" class="preset-btn liquid-pill rounded-2xl py-2.5 text-xs font-bold text-white hover:bg-white/20">Soft Portrait</button>
+          <button type="button" data-preset="cinema" class="preset-btn liquid-pill rounded-2xl py-2.5 text-xs font-bold text-white hover:bg-white/20">Cinema Pro</button>
+        </div>
+
+        <!-- Primary Clarity & HDR Sliders -->
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-white/90">Ketajaman Piksel (Clarity)</span>
+              <span id="val-sharpness" class="font-mono font-bold accent-text">40%</span>
+            </div>
+            <input id="ctrl-sharpness" type="range" min="0" max="100" value="40" class="glass-slider" />
+          </div>
+
+          <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-white/90">HDR Dynamic Range</span>
+              <span id="val-hdr" class="font-mono font-bold accent-text">20%</span>
+            </div>
+            <input id="ctrl-hdr" type="range" min="0" max="100" value="20" class="glass-slider" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: ENHANCE (Fine Pixel Matrix Controls) -->
+      <div id="panel-enhance" class="tab-panel hidden space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Kalibrasi Piksel & Warna</h3>
+            <p class="text-[11px] text-white/65">Konvolusi spasial & matriks warna real-time</p>
+          </div>
+          <button type="button" id="btn-reset-enhance" class="liquid-pill rounded-full px-3 py-1 text-[11px] font-bold text-white">Reset</button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-white/85">Denoise (Penghalus Noise)</span>
+              <span id="val-denoise" class="font-mono font-bold accent-text">15%</span>
+            </div>
+            <input id="ctrl-denoise" type="range" min="0" max="100" value="15" class="glass-slider" />
+          </div>
+
+          <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-white/85">Kecerahan (Brightness)</span>
+              <span id="val-brightness" class="font-mono font-bold accent-text">0</span>
+            </div>
+            <input id="ctrl-brightness" type="range" min="-50" max="50" value="0" class="glass-slider" />
+          </div>
+
+          <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-white/85">Kontras (Contrast)</span>
+              <span id="val-contrast" class="font-mono font-bold accent-text">+12</span>
+            </div>
+            <input id="ctrl-contrast" type="range" min="-50" max="60" value="12" class="glass-slider" />
+          </div>
+
+          <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-white/85">Saturasi (Saturation)</span>
+              <span id="val-saturation" class="font-mono font-bold accent-text">+10</span>
+            </div>
+            <input id="ctrl-saturation" type="range" min="-60" max="60" value="10" class="glass-slider" />
+          </div>
+
+          <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-1.5 sm:col-span-2">
+            <div class="flex justify-between text-xs">
+              <span class="text-white/85">Temperatur Warna (Warm / Cool)</span>
+              <span id="val-warmth" class="font-mono font-bold accent-text">0</span>
+            </div>
+            <input id="ctrl-warmth" type="range" min="-40" max="40" value="0" class="glass-slider" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: UPSCALE & FPS (Resolution Scaling & Real Export) -->
+      <div id="panel-upscale" class="tab-panel hidden space-y-4">
+        <div>
+          <h3 class="text-sm font-extrabold text-white">Resolusi Upscale & Export Hasil</h3>
+          <p class="text-[11px] text-white/65">Rasio asli tetap terjaga penuh saat dirender ke file</p>
+        </div>
+
+        <!-- Upscale Resolution Selector -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="font-semibold text-white/85">Skala Resolusi Output</span>
+            <span id="label-target-res" class="font-mono font-bold accent-text">-</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-scale="1" class="scale-btn liquid-pill rounded-2xl py-2.5 text-xs font-bold text-white">1x Original</button>
+            <button type="button" data-scale="2" class="scale-btn liquid-pill-active rounded-2xl py-2.5 text-xs font-extrabold">2x HD / 2K</button>
+            <button type="button" data-scale="4" class="scale-btn liquid-pill rounded-2xl py-2.5 text-xs font-bold text-white">4K Ultra</button>
+          </div>
+        </div>
+
+        <!-- Video FPS Selector -->
+        <div id="video-fps-box" class="space-y-2">
+          <label class="block text-xs font-semibold text-white/85">Frame Rate Render Video</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-fps="30" class="fps-btn liquid-pill-active rounded-2xl py-2 text-xs font-extrabold">30 FPS (Stabil)</button>
+            <button type="button" data-fps="60" class="fps-btn liquid-pill rounded-2xl py-2 text-xs font-bold text-white">60 FPS (Ultra Smooth)</button>
+          </div>
+        </div>
+
+        <!-- Video Render Progress -->
+        <div id="render-progress-wrap" class="hidden rounded-2xl border border-white/20 bg-white/10 p-3 space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span id="render-status-text" class="accent-text">Merender frame video...</span>
+            <span id="render-percent" class="font-mono text-white">0%</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-black/40 p-0.5">
+            <div id="render-progress-bar" class="h-full w-0 rounded-full bg-white transition-all duration-150"></div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-export-now" class="liquid-pill-active flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-extrabold shadow-xl">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span id="btn-export-label">Simpan & Unduh Hasil HD</span>
+        </button>
+      </div>
+
+      <!-- TAB 3: SETTINGS (100% Working Liquid Glass & App Controls) -->
+      <div id="panel-settings" class="tab-panel hidden space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Pengaturan Liquid Glass</h3>
+            <p class="text-[11px] text-white/65">Semua kontrol aktif & tersimpan otomatis</p>
+          </div>
+          <button type="button" id="btn-reset-all" class="liquid-pill rounded-full border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-[11px] font-bold text-rose-200">
+            Reset Semua
+          </button>
+        </div>
+
+        <!-- Liquid Glass Tint Theme Selector -->
+        <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-2">
+          <span class="block text-xs font-semibold text-white">Tema Cahaya Liquid Glass</span>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <button type="button" data-glasstheme="aurora" class="glasstheme-btn liquid-pill-active rounded-xl py-2 text-[11px] font-bold">Aurora Cyan</button>
+            <button type="button" data-glasstheme="crystal" class="glasstheme-btn liquid-pill rounded-xl py-2 text-[11px] font-bold text-white">Crystal Clear</button>
+            <button type="button" data-glasstheme="violet" class="glasstheme-btn liquid-pill rounded-xl py-2 text-[11px] font-bold text-white">Violet Prism</button>
+            <button type="button" data-glasstheme="sunset" class="glasstheme-btn liquid-pill rounded-xl py-2 text-[11px] font-bold text-white">Warm Sunset</button>
+          </div>
+        </div>
+
+        <!-- Live Glass Blur Intensity Slider -->
+        <div class="rounded-2xl border border-white/15 bg-white/[0.05] p-3 space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="font-semibold text-white">Intensitas Blur Kaca (Refraction)</span>
+            <span id="val-glass-blur" class="font-mono font-bold accent-text">28px</span>
+          </div>
+          <input id="ctrl-glass-blur" type="range" min="10" max="44" value="28" class="glass-slider" />
+        </div>
+
+        <!-- Toggles & Format -->
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5">
+            <div>
+              <p class="text-xs font-semibold text-white">Perbandingan Split</p>
+              <p class="text-[10px] text-white/60">Geser Asli vs HD AI</p>
+            </div>
+            <label class="ios-switch">
+              <input id="set-split-mode" type="checkbox" checked />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5">
+            <div>
+              <p class="text-xs font-semibold text-white">HUD Info Badge</p>
+              <p class="text-[10px] text-white/60">Tampilkan rasio & resolusi</p>
+            </div>
+            <label class="ios-switch">
+              <input id="set-hud-badge" type="checkbox" checked />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Photo Export Format Selector -->
+        <div class="flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5">
+          <div>
+            <p class="text-xs font-semibold text-white">Format Export Foto</p>
+            <p class="text-[10px] text-white/60">PNG Lossless atau JPEG 95%</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" data-imgfmt="image/png" class="imgfmt-btn liquid-pill-active rounded-xl px-3 py-1.5 text-[11px] font-extrabold">PNG</button>
+            <button type="button" data-imgfmt="image/jpeg" class="imgfmt-btn liquid-pill rounded-xl px-3 py-1.5 text-[11px] font-bold text-white">JPG</button>
+          </div>
+        </div>
+
+        <!-- Developer Credit Footer -->
+        <div class="flex items-center justify-between rounded-2xl border border-white/20 bg-white/[0.07] px-3.5 py-2.5">
+          <span class="text-[11px] font-medium text-white/80">Developed by <strong class="font-extrabold text-white">banzz (Bani)</strong></span>
+          <span class="rounded-full border border-emerald-400/40 bg-emerald-400/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">100% REAL ENGINE</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Floating iOS 26 Liquid Glass Bottom Dockbar -->
+  <nav class="fixed bottom-3 left-1/2 z-40 w-[94%] max-w-md -translate-x-1/2">
+    <div class="liquid-dock relative grid grid-cols-4 rounded-[26px] p-1.5">
+      <!-- Sliding Glass Pill Indicator -->
+      <div id="dock-indicator"></div>
+
+      <button type="button" data-tab="studio" data-idx="0" class="dock-btn relative z-10 flex flex-col items-center justify-center py-2 text-[11px] font-extrabold text-white transition">
+        <svg class="mb-0.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+        </svg>
+        <span>Studio</span>
+      </button>
+
+      <button type="button" data-tab="enhance" data-idx="1" class="dock-btn relative z-10 flex flex-col items-center justify-center py-2 text-[11px] font-semibold text-white/70 transition">
+        <svg class="mb-0.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+        </svg>
+        <span>Enhance</span>
+      </button>
+
+      <button type="button" data-tab="upscale" data-idx="2" class="dock-btn relative z-10 flex flex-col items-center justify-center py-2 text-[11px] font-semibold text-white/70 transition">
+        <svg class="mb-0.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+        </svg>
+        <span>Upscale</span>
+      </button>
+
+      <button type="button" data-tab="settings" data-idx="3" class="dock-btn relative z-10 flex flex-col items-center justify-center py-2 text-[11px] font-semibold text-white/70 transition">
+        <svg class="mb-0.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /**
+     * LuminaGlass AI v3.0 - iOS 26 Liquid Glass Media Enhancer
+     * Developed by banzz (Bani)
+     * 100% Real Client-Side Pixel Processing + Authentic Liquid Glass Refraction UI
+     */
+    (() => {
+      const state = {
+        mediaType: null, // 'image' | 'video'
+        sourceImage: null,
+        naturalWidth: 0,
+        naturalHeight: 0,
+        fileName: 'LuminaGlass-HD',
+        // Real Pixel Parameters
+        sharpness: 40,
+        denoise: 15,
+        hdr: 20,
+        brightness: 0,
+        contrast: 12,
+        saturation: 10,
+        warmth: 0,
+        // Upscale & Export
+        upscale: 2,
+        videoFps: 30,
+        imageFormat: 'image/png',
+        isExportingVideo: false,
+        // Liquid Glass Settings
+        glassTheme: 'aurora',
+        glassBlur: 28,
+        splitMode: true,
+        splitPercent: 50,
+        showHudBadge: true
+      };
+
+      const els = {
+        toastBox: document.getElementById('toast-box'),
+        toastMsg: document.getElementById('toast-msg'),
+        headerResPill: document.getElementById('header-res-pill'),
+        mediaInput: document.getElementById('media-input'),
+        emptyDropzone: document.getElementById('empty-dropzone'),
+        btnTriggerUpload: document.getElementById('btn-trigger-upload'),
+        btnLoadSample: document.getElementById('btn-load-sample'),
+        previewWrapper: document.getElementById('preview-wrapper'),
+        hudInfoBar: document.getElementById('hud-info-bar'),
+        badgeMediaType: document.getElementById('badge-media-type'),
+        badgeAspectRatio: document.getElementById('badge-aspect-ratio'),
+        hudOrigDim: document.getElementById('hud-orig-dim'),
+        hudTargetDim: document.getElementById('hud-target-dim'),
+        canvasStage: document.getElementById('canvas-stage'),
+        enhancedCanvas: document.getElementById('enhanced-canvas'),
+        originalCanvas: document.getElementById('original-canvas'),
+        beforeClipLayer: document.getElementById('before-clip-layer'),
+        labelBefore: document.getElementById('label-before'),
+        labelAfter: document.getElementById('label-after'),
+        splitDivider: document.getElementById('split-divider'),
+        sourceVideo: document.getElementById('source-video'),
+        videoControls: document.getElementById('video-controls'),
+        btnPlayPause: document.getElementById('btn-play-pause'),
+        iconPlay: document.getElementById('icon-play'),
+        iconPause: document.getElementById('icon-pause'),
+        videoTime: document.getElementById('video-time'),
+        videoSeek: document.getElementById('video-seek'),
+        btnMute: document.getElementById('btn-mute'),
+        iconMuted: document.getElementById('icon-muted'),
+        iconUnmuted: document.getElementById('icon-unmuted'),
+        // Controls
+        btnAutoAi: document.getElementById('btn-auto-ai'),
+        ctrlSharpness: document.getElementById('ctrl-sharpness'),
+        valSharpness: document.getElementById('val-sharpness'),
+        ctrlHdr: document.getElementById('ctrl-hdr'),
+        valHdr: document.getElementById('val-hdr'),
+        ctrlDenoise: document.getElementById('ctrl-denoise'),
+        valDenoise: document.getElementById('val-denoise'),
+        ctrlBrightness: document.getElementById('ctrl-brightness'),
+        valBrightness: document.getElementById('val-brightness'),
+        ctrlContrast: document.getElementById('ctrl-contrast'),
+        valContrast: document.getElementById('val-contrast'),
+        ctrlSaturation: document.getElementById('ctrl-saturation'),
+        valSaturation: document.getElementById('val-saturation'),
+        ctrlWarmth: document.getElementById('ctrl-warmth'),
+        valWarmth: document.getElementById('val-warmth'),
+        btnResetEnhance: document.getElementById('btn-reset-enhance'),
+        // Upscale & Export
+        labelTargetRes: document.getElementById('label-target-res'),
+        videoFpsBox: document.getElementById('video-fps-box'),
+        renderProgressWrap: document.getElementById('render-progress-wrap'),
+        renderStatusText: document.getElementById('render-status-text'),
+        renderPercent: document.getElementById('render-percent'),
+        renderProgressBar: document.getElementById('render-progress-bar'),
+        btnExportNow: document.getElementById('btn-export-now'),
+        btnExportLabel: document.getElementById('btn-export-label'),
+        // Settings
+        ctrlGlassBlur: document.getElementById('ctrl-glass-blur'),
+        valGlassBlur: document.getElementById('val-glass-blur'),
+        setSplitMode: document.getElementById('set-split-mode'),
+        setHudBadge: document.getElementById('set-hud-badge'),
+        btnResetAll: document.getElementById('btn-reset-all'),
+        dockIndicator: document.getElementById('dock-indicator')
+      };
+
+      const ctxEnhanced = els.enhancedCanvas.getContext('2d', { willReadFrequently: true });
+      const ctxOriginal = els.originalCanvas.getContext('2d', { willReadFrequently: true });
+      let videoAnimFrame = null;
+      let renderDebounce = null;
+      let toastTimer = null;
+
+      // Specular Mouse/Touch Sheen Tracking on Liquid Glass Panels
+      document.querySelectorAll('.liquid-glass').forEach(panel => {
+        panel.addEventListener('pointermove', (e) => {
+          const rect = panel.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          panel.style.setProperty('--mx', `${x}%`);
+          panel.style.setProperty('--my', `${y}%`);
+        });
+      });
+
+      function showToast(msg) {
+        els.toastMsg.textContent = msg;
+        els.toastBox.classList.remove('opacity-0', '-translate-y-2');
+        els.toastBox.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastBox.classList.remove('opacity-100', 'translate-y-0');
+          els.toastBox.classList.add('opacity-0', '-translate-y-2');
+        }, 2500);
+      }
+
+      // Liquid Glass Themes Definition
+      const glassThemes = {
+        aurora: {
+          accent: '#38bdf8',
+          glow: 'rgba(56, 189, 248, 0.45)',
+          tint: 'rgba(56, 189, 248, 0.08)',
+          orb1: 'rgba(56, 189, 248, 0.50)',
+          orb2: 'rgba(168, 85, 247, 0.45)',
+          orb3: 'rgba(244, 63, 94, 0.34)',
+          orb4: 'rgba(16, 185, 129, 0.36)'
+        },
+        crystal: {
+          accent: '#f8fafc',
+          glow: 'rgba(255, 255, 255, 0.42)',
+          tint: 'rgba(255, 255, 255, 0.09)',
+          orb1: 'rgba(148, 163, 184, 0.38)',
+          orb2: 'rgba(226, 232, 240, 0.30)',
+          orb3: 'rgba(56, 189, 248, 0.28)',
+          orb4: 'rgba(129, 140, 248, 0.30)'
+        },
+        violet: {
+          accent: '#c084fc',
+          glow: 'rgba(192, 132, 252, 0.48)',
+          tint: 'rgba(168, 85, 247, 0.10)',
+          orb1: 'rgba(168, 85, 247, 0.54)',
+          orb2: 'rgba(236, 72, 153, 0.45)',
+          orb3: 'rgba(99, 102, 241, 0.42)',
+          orb4: 'rgba(56, 189, 248, 0.32)'
+        },
+        sunset: {
+          accent: '#fb923c',
+          glow: 'rgba(251, 146, 60, 0.48)',
+          tint: 'rgba(251, 146, 60, 0.09)',
+          orb1: 'rgba(249, 115, 22, 0.50)',
+          orb2: 'rgba(244, 63, 94, 0.46)',
+          orb3: 'rgba(234, 179, 8, 0.35)',
+          orb4: 'rgba(168, 85, 247, 0.32)'
+        }
+      };
+
+      function applyGlassSettings() {
+        const theme = glassThemes[state.glassTheme] || glassThemes.aurora;
+        const root = document.documentElement.style;
+        root.setProperty('--glass-blur', `${state.glassBlur}px`);
+        root.setProperty('--accent', theme.accent);
+        root.setProperty('--accent-glow', theme.glow);
+        root.setProperty('--glass-tint', theme.tint);
+        root.setProperty('--orb-1', theme.orb1);
+        root.setProperty('--orb-2', theme.orb2);
+        root.setProperty('--orb-3', theme.orb3);
+        root.setProperty('--orb-4', theme.orb4);
+
+        els.ctrlGlassBlur.value = state.glassBlur;
+        els.valGlassBlur.textContent = `${state.glassBlur}px`;
+        els.setSplitMode.checked = state.splitMode;
+        els.setHudBadge.checked = state.showHudBadge;
+
+        els.beforeClipLayer.style.display = state.splitMode ? 'block' : 'none';
+        els.splitDivider.style.display = state.splitMode ? 'block' : 'none';
+        els.labelBefore.style.display = state.splitMode ? 'block' : 'none';
+        els.hudInfoBar.style.display = state.showHudBadge ? 'flex' : 'none';
+
+        document.querySelectorAll('.glasstheme-btn').forEach(btn => {
+          const active = btn.dataset.glasstheme === state.glassTheme;
+          btn.classList.toggle('liquid-pill-active', active);
+          btn.classList.toggle('liquid-pill', !active);
+          btn.classList.toggle('text-white', !active);
+        });
+
+        try {
+          localStorage.setItem('luminaglass_ios26_prefs', JSON.stringify({
+            glassTheme: state.glassTheme,
+            glassBlur: state.glassBlur,
+            splitMode: state.splitMode,
+            showHudBadge: state.showHudBadge
+          }));
+        } catch (e) {}
+      }
+
+      function loadSavedGlassSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('luminaglass_ios26_prefs'));
+          if (saved) {
+            state.glassTheme = saved.glassTheme || 'aurora';
+            state.glassBlur = saved.glassBlur ?? 28;
+            state.splitMode = saved.splitMode ?? true;
+            state.showHudBadge = saved.showHudBadge ?? true;
+          }
+        } catch (e) {}
+        applyGlassSettings();
+      }
+
+      // Compute clean aspect ratio & safe target dimensions (capped safely at 4K max dimension)
+      function gcd(a, b) {
+        return b === 0 ? a : gcd(b, a % b);
+      }
+
+      function getAspectLabel(w, h) {
+        if (!w || !h) return '-';
+        const d = gcd(w, h);
+        const rw = Math.round(w / d);
+        const rh = Math.round(h / d);
+        if (rw <= 24 && rh <= 24) return `${rw}:${rh}`;
+        const r = w / h;
+        if (Math.abs(r - 16 / 9) < 0.03) return '16:9';
+        if (Math.abs(r - 9 / 16) < 0.03) return '9:16';
+        if (Math.abs(r - 4 / 5) < 0.03) return '4:5';
+        if (Math.abs(r - 3 / 4) < 0.03) return '3:4';
+        if (Math.abs(r - 4 / 3) < 0.03) return '4:3';
+        return `${r.toFixed(2)}:1`;
+      }
+
+      function getSafeOutputDimensions() {
+        if (!state.naturalWidth || !state.naturalHeight) return { outW: 0, outH: 0 };
+        let outW = Math.round(state.naturalWidth * state.upscale);
+        let outH = Math.round(state.naturalHeight * state.upscale);
+        const max4K = 3840;
+        if (Math.max(outW, outH) > max4K) {
+          const ratio = max4K / Math.max(outW, outH);
+          outW = Math.round(outW * ratio);
+          outH = Math.round(outH * ratio);
+        }
+        return { outW, outH };
+      }
+
+      function updateStageGeometry() {
+        if (!state.naturalWidth || !state.naturalHeight) return;
+        const ratio = state.naturalWidth / state.naturalHeight;
+        els.canvasStage.style.aspectRatio = `${state.naturalWidth} / ${state.naturalHeight}`;
+
+        const maxH = Math.min(window.innerHeight * 0.52, 500);
+        const maxW = els.previewWrapper.clientWidth || 330;
+        let w = maxW;
+        let h = w / ratio;
+        if (h > maxH) {
+          h = maxH;
+          w = h * ratio;
+        }
+        els.canvasStage.style.width = `${Math.round(w)}px`;
+        els.canvasStage.style.height = `${Math.round(h)}px`;
+
+        const { outW, outH } = getSafeOutputDimensions();
+        const aspectStr = getAspectLabel(state.naturalWidth, state.naturalHeight);
+        els.badgeAspectRatio.textContent = `Rasio ${aspectStr}`;
+        els.hudOrigDim.textContent = `${state.naturalWidth}×${state.naturalHeight}`;
+        els.hudTargetDim.textContent = `${outW}×${outH}`;
+        els.headerResPill.textContent = `${aspectStr} • ${outW}×${outH}`;
+        els.labelTargetRes.textContent = `${outW} × ${outH} px`;
+      }
+
+      // Real Pixel Convolution & Tone Engine
+      function processCanvasFrame(sourceEl, targetCanvas, targetCtx, origCanvas, origCtx, isFullExport = false) {
+        if (!state.naturalWidth || !state.naturalHeight) return;
+
+        let workW, workH;
+        if (isFullExport) {
+          const dims = getSafeOutputDimensions();
+          workW = dims.outW;
+          workH = dims.outH;
+        } else {
+          const maxPreview = 860;
+          const scale = Math.min(1, maxPreview / Math.max(state.naturalWidth, state.naturalHeight));
+          workW = Math.max(1, Math.round(state.naturalWidth * scale));
+          workH = Math.max(1, Math.round(state.naturalHeight * scale));
+        }
+
+        if (targetCanvas.width !== workW || targetCanvas.height !== workH) {
+          targetCanvas.width = workW;
+          targetCanvas.height = workH;
+        }
+        if (origCanvas && (origCanvas.width !== workW || origCanvas.height !== workH)) {
+          origCanvas.width = workW;
+          origCanvas.height = workH;
+        }
+
+        targetCtx.imageSmoothingEnabled = true;
+        targetCtx.imageSmoothingQuality = 'high';
+        targetCtx.drawImage(sourceEl, 0, 0, workW, workH);
+
+        if (origCtx) {
+          origCtx.imageSmoothingEnabled = true;
+          origCtx.imageSmoothingQuality = 'high';
+          origCtx.drawImage(sourceEl, 0, 0, workW, workH);
+        }
+
+        const imgData = targetCtx.getImageData(0, 0, workW, workH);
+        const data = imgData.data;
+        const copy = new Uint8ClampedArray(data);
+
+        const sharpAmt = (state.sharpness / 100) * 1.45;
+        const denoiseAmt = (state.denoise / 100) * 0.75;
+        const hdrAmt = state.hdr / 100;
+        const brightOff = state.brightness * 2.1;
+        const contrastFac = (259 * (state.contrast * 2.2 + 255)) / (255 * (259 - state.contrast * 2.2));
+        const satFac = 1 + (state.saturation / 65);
+        const warmShift = state.warmth * 0.85;
+
+        for (let y = 0; y < workH; y++) {
+          const yUp = y > 0 ? y - 1 : y;
+          const yDown = y < workH - 1 ? y + 1 : y;
+
+          for (let x = 0; x < workW; x++) {
+            const idx = (y * workW + x) * 4;
+            const xLeft = x > 0 ? x - 1 : x;
+            const xRight = x < workW - 1 ? x + 1 : x;
+
+            const iUp = (yUp * workW + x) * 4;
+            const iDown = (yDown * workW + x) * 4;
+            const iLeft = (y * workW + xLeft) * 4;
+            const iRight = (y * workW + xRight) * 4;
+
+            let r = copy[idx];
+            let g = copy[idx + 1];
+            let b = copy[idx + 2];
+
+            // Edge-aware denoise
+            if (denoiseAmt > 0.01) {
+              const aR = (copy[iUp] + copy[iDown] + copy[iLeft] + copy[iRight]) * 0.25;
+              const aG = (copy[iUp + 1] + copy[iDown + 1] + copy[iLeft + 1] + copy[iRight + 1]) * 0.25;
+              const aB = (copy[iUp + 2] + copy[iDown + 2] + copy[iLeft + 2] + copy[iRight + 2]) * 0.25;
+              const diff = (Math.abs(r - aR) + Math.abs(g - aG) + Math.abs(b - aB)) / 3;
+              const wEdge = Math.max(0, 1 - diff / 38) * denoiseAmt;
+              r = r * (1 - wEdge) + aR * wEdge;
+              g = g * (1 - wEdge) + aG * wEdge;
+              b = b * (1 - wEdge) + aB * wEdge;
+            }
+
+            // 3x3 Unsharp mask convolution
+            if (sharpAmt > 0.01) {
+              const nR = (copy[iUp] + copy[iDown] + copy[iLeft] + copy[iRight]) * 0.25;
+              const nG = (copy[iUp + 1] + copy[iDown + 1] + copy[iLeft + 1] + copy[iRight + 1]) * 0.25;
+              const nB = (copy[iUp + 2] + copy[iDown + 2] + copy[iLeft + 2] + copy[iRight + 2]) * 0.25;
+              r += (r - nR) * sharpAmt;
+              g += (g - nG) * sharpAmt;
+              b += (b - nB) * sharpAmt;
+            }
+
+            // HDR shadow & highlight recovery
+            if (hdrAmt > 0.01) {
+              const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+              const delta = (Math.pow(1 - lum, 2.2) * 28 - Math.pow(lum, 2.4) * 18) * hdrAmt;
+              r += delta;
+              g += delta;
+              b += delta;
+            }
+
+            // Brightness & Contrast
+            r = contrastFac * (r + brightOff - 128) + 128;
+            g = contrastFac * (g + brightOff - 128) + 128;
+            b = contrastFac * (b + brightOff - 128) + 128;
+
+            // Warmth
+            r += warmShift;
+            b -= warmShift;
+
+            // Saturation
+            if (Math.abs(satFac - 1) > 0.01) {
+              const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+              r = gray + (r - gray) * satFac;
+              g = gray + (g - gray) * satFac;
+              b = gray + (b - gray) * satFac;
+            }
+
+            data[idx] = r < 0 ? 0 : r > 255 ? 255 : r;
+            data[idx + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+            data[idx + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+          }
+        }
+
+        targetCtx.putImageData(imgData, 0, 0);
+      }
+
+      function requestRender() {
+        if (!state.mediaType) return;
+        updateStageGeometry();
+        if (state.mediaType === 'image' && state.sourceImage) {
+          clearTimeout(renderDebounce);
+          renderDebounce = setTimeout(() => {
+            processCanvasFrame(state.sourceImage, els.enhancedCanvas, ctxEnhanced, els.originalCanvas, ctxOriginal, false);
+          }, 16);
+        } else if (state.mediaType === 'video' && els.sourceVideo.paused) {
+          processCanvasFrame(els.sourceVideo, els.enhancedCanvas, ctxEnhanced, els.originalCanvas, ctxOriginal, false);
+        }
+      }
+
+      function formatSeconds(sec) {
+        if (!isFinite(sec)) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function startVideoLoop() {
+        cancelAnimationFrame(videoAnimFrame);
+        function loop() {
+          if (state.mediaType === 'video' && !els.sourceVideo.paused && !els.sourceVideo.ended) {
+            processCanvasFrame(els.sourceVideo, els.enhancedCanvas, ctxEnhanced, els.originalCanvas, ctxOriginal, state.isExportingVideo);
+            if (els.sourceVideo.duration) {
+              els.videoSeek.value = (els.sourceVideo.currentTime / els.sourceVideo.duration) * 100;
+              els.videoTime.textContent = `${formatSeconds(els.sourceVideo.currentTime)} / ${formatSeconds(els.sourceVideo.duration)}`;
+            }
+          }
+          videoAnimFrame = requestAnimationFrame(loop);
+        }
+        videoAnimFrame = requestAnimationFrame(loop);
+      }
+
+      function syncSliders() {
+        els.ctrlSharpness.value = state.sharpness;
+        els.valSharpness.textContent = `${state.sharpness}%`;
+        els.ctrlHdr.value = state.hdr;
+        els.valHdr.textContent = `${state.hdr}%`;
+        els.ctrlDenoise.value = state.denoise;
+        els.valDenoise.textContent = `${state.denoise}%`;
+        els.ctrlBrightness.value = state.brightness;
+        els.valBrightness.textContent = state.brightness > 0 ? `+${state.brightness}` : state.brightness;
+        els.ctrlContrast.value = state.contrast;
+        els.valContrast.textContent = state.contrast > 0 ? `+${state.contrast}` : state.contrast;
+        els.ctrlSaturation.value = state.saturation;
+        els.valSaturation.textContent = state.saturation > 0 ? `+${state.saturation}` : state.saturation;
+        els.ctrlWarmth.value = state.warmth;
+        els.valWarmth.textContent = state.warmth > 0 ? `+${state.warmth}` : state.warmth;
+      }
+
+      function runAutoAIEnhance() {
+        if (!state.mediaType) {
+          showToast('Upload foto atau video terlebih dahulu');
+          return;
+        }
+        const w = els.originalCanvas.width;
+        const h = els.originalCanvas.height;
+        if (!w || !h) return;
+
+        const pixels = ctxOriginal.getImageData(0, 0, w, h).data;
+        let sum = 0, minL = 255, maxL = 0, n = 0;
+        for (let i = 0; i < pixels.length; i += 16) {
+          const lum = 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+          sum += lum;
+          if (lum < minL) minL = lum;
+          if (lum > maxL) maxL = lum;
+          n++;
+        }
+        const mean = sum / Math.max(1, n);
+        const range = maxL - minL;
+
+        state.sharpness = 60;
+        state.denoise = 22;
+        state.hdr = 36;
+        state.brightness = mean < 105 ? Math.min(24, Math.round((120 - mean) * 0.45)) : (mean > 185 ? -10 : 4);
+        state.contrast = range < 170 ? 24 : 15;
+        state.saturation = 18;
+        state.warmth = 4;
+
+        syncSliders();
+        requestRender();
+        showToast('AI Auto-Enhance selesai mengoptimalkan piksel!');
+      }
+
+      function handleFileLoad(file) {
+        if (!file) return;
+        state.fileName = `${file.name.replace(/\.[^/.]+$/, '')}-LuminaGlass`;
+        const url = URL.createObjectURL(file);
+
+        if (file.type.startsWith('image/')) {
+          cancelAnimationFrame(videoAnimFrame);
+          els.sourceVideo.pause();
+          els.sourceVideo.src = '';
+
+          const img = new Image();
+          img.onload = () => {
+            state.mediaType = 'image';
+            state.sourceImage = img;
+            state.naturalWidth = img.naturalWidth;
+            state.naturalHeight = img.naturalHeight;
+
+            els.emptyDropzone.classList.add('hidden');
+            els.previewWrapper.classList.remove('hidden');
+            els.previewWrapper.classList.add('flex');
+            els.videoControls.classList.add('hidden');
+            els.videoFpsBox.classList.add('hidden');
+            els.badgeMediaType.textContent = 'FOTO';
+            els.btnExportLabel.textContent = 'Simpan & Unduh Foto HD';
+
+            updateStageGeometry();
+            processCanvasFrame(img, els.enhancedCanvas, ctxEnhanced, els.originalCanvas, ctxOriginal, false);
+            showToast(`Foto dimuat (${img.naturalWidth}×${img.naturalHeight})`);
+          };
+          img.src = url;
+        } else if (file.type.startsWith('video/')) {
+          state.mediaType = 'video';
+          state.sourceImage = null;
+          els.sourceVideo.src = url;
+          els.sourceVideo.onloadedmetadata = () => {
+            state.naturalWidth = els.sourceVideo.videoWidth;
+            state.naturalHeight = els.sourceVideo.videoHeight;
+
+            els.emptyDropzone.classList.add('hidden');
+            els.previewWrapper.classList.remove('hidden');
+            els.previewWrapper.classList.add('flex');
+            els.videoControls.classList.remove('hidden');
+            els.videoControls.classList.add('flex');
+            els.videoFpsBox.classList.remove('hidden');
+            els.badgeMediaType.textContent = 'VIDEO';
+            els.btnExportLabel.textContent = 'Render & Unduh Video HD';
+
+            updateStageGeometry();
+            els.sourceVideo.play().then(() => {
+              els.iconPlay.classList.add('hidden');
+              els.iconPause.classList.remove('hidden');
+              startVideoLoop();
+            }).catch(() => {
+              processCanvasFrame(els.sourceVideo, els.enhancedCanvas, ctxEnhanced, els.originalCanvas, ctxOriginal, false);
+            });
+            showToast(`Video dimuat (${state.naturalWidth}×${state.naturalHeight})`);
+          };
+        } else {
+          showToast('Format tidak didukung');
+        }
+      }
+
+      function loadProceduralSample() {
+        const c = document.createElement('canvas');
+        c.width = 1280;
+        c.height = 720;
+        const ctx = c.getContext('2d');
+
+        const bg = ctx.createLinearGradient(0, 0, 1280, 720);
+        bg.addColorStop(0, '#090d1f');
+        bg.addColorStop(0.5, '#1e1b4b');
+        bg.addColorStop(1, '#0f172a');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1280, 720);
+
+        const glow = ctx.createRadialGradient(940, 210, 15, 940, 210, 260);
+        glow.addColorStop(0, '#38bdf8');
+        glow.addColorStop(0.45, '#a855f7');
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.fillRect(600, 0, 680, 520);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        for (let i = 0; i <= 1280; i += 32) {
+          ctx.beginPath(); ctx.moveTo(i, 410); ctx.lineTo(640 + (i - 640) * 1.7, 720); ctx.stroke();
+        }
+        for (let y = 410; y <= 720; y += 22) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1280, y); ctx.stroke();
+        }
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.fillRect(75, 85, 530, 240);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(75, 85, 530, 240);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 34px Inter, sans-serif';
+        ctx.fillText('LuminaGlass AI • Uji Piksel', 105, 145);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '18px Inter, sans-serif';
+        ctx.fillText('Resolusi Asli 1280×720 (Rasio 16:9)', 105, 185);
+        ctx.fillText('Geser slider Split & Clarity untuk melihat detail', 105, 220);
+
+        for (let k = 0; k < 30; k++) {
+          ctx.fillStyle = k % 2 === 0 ? '#ffffff' : '#38bdf8';
+          ctx.fillRect(105 + k * 14, 248, 6, 52);
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          state.mediaType = 'image';
+          state.sourceImage = img;
+          state.naturalWidth = 1280;
+          state.naturalHeight = 720;
+          state.fileName = 'Sample-16x9-LuminaGlass';
+
+          els.emptyDropzone.classList.add('hidden');
+          els.previewWrapper.classList.remove('hidden');
+          els.previewWrapper.classList.add('flex');
+          els.videoControls.classList.add('hidden');
+          els.videoFpsBox.classList.add('hidden');
+          els.badgeMediaType.textContent = 'FOTO UJI';
+
+          updateStageGeometry();
+          processCanvasFrame(img, els.enhancedCanvas, ctxEnhanced, els.originalCanvas, ctxOriginal, false);
+          showToast('Gambar uji 1280×720 siap!');
+        };
+        img.src = c.toDataURL('image/png');
+      }
+
+      // Real Export for Image & Video
+      function exportMedia() {
+        if (!state.mediaType) {
+          showToast('Upload foto atau video dulu bro!');
+          return;
+        }
+        const { outW, outH } = getSafeOutputDimensions();
+
+        if (state.mediaType === 'image' && state.sourceImage) {
+          showToast(`Merender foto ${outW}×${outH}...`);
+          const offscreen = document.createElement('canvas');
+          const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
+          processCanvasFrame(state.sourceImage, offscreen, offCtx, null, null, true);
+
+          const ext = state.imageFormat === 'image/png' ? 'png' : 'jpg';
+          offscreen.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${state.fileName}-${outW}x${outH}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast(`Foto ${ext.toUpperCase()} (${outW}×${outH}) berhasil diunduh!`);
+          }, state.imageFormat, 0.95);
+        } else if (state.mediaType === 'video') {
+          if (state.isExportingVideo || typeof MediaRecorder === 'undefined') return;
+          state.isExportingVideo = true;
+          els.btnExportNow.disabled = true;
+          els.renderProgressWrap.classList.remove('hidden');
+          els.renderStatusText.textContent = `Merender video ${state.videoFps} FPS...`;
+          els.renderPercent.textContent = '0%';
+          els.renderProgressBar.style.width = '0%';
+
+          els.enhancedCanvas.width = outW;
+          els.enhancedCanvas.height = outH;
+
+          const stream = els.enhancedCanvas.captureStream(state.videoFps);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          const recorder = mime
+            ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8_000_000 })
+            : new MediaRecorder(stream);
+
+          const chunks = [];
+          recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = () => {
+            const isMp4 = mime.includes('mp4');
+            const blob = new Blob(chunks, { type: isMp4 ? 'video/mp4' : 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${state.fileName}-${outW}x${outH}.${isMp4 ? 'mp4' : 'webm'}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+            state.isExportingVideo = false;
+            els.btnExportNow.disabled = false;
+            els.renderStatusText.textContent = 'Selesai! Video diunduh.';
+            els.renderPercent.textContent = '100%';
+            els.renderProgressBar.style.width = '100%';
+            els.sourceVideo.loop = true;
+            showToast(`Video ${outW}×${outH} berhasil disimpan!`);
+          };
+
+          els.sourceVideo.pause();
+          els.sourceVideo.loop = false;
+          els.sourceVideo.currentTime = 0;
+          recorder.start(200);
+          els.sourceVideo.play();
+          startVideoLoop();
+
+          const timer = setInterval(() => {
+            if (!state.isExportingVideo) { clearInterval(timer); return; }
+            const pct = Math.min(99, Math.round((els.sourceVideo.currentTime / (els.sourceVideo.duration || 1)) * 100));
+            els.renderPercent.textContent = `${pct}%`;
+            els.renderProgressBar.style.width = `${pct}%`;
+          }, 150);
+
+          els.sourceVideo.onended = () => {
+            clearInterval(timer);
+            if (recorder.state !== 'inactive') recorder.stop();
+            els.sourceVideo.onended = null;
+          };
+        }
+      }
+
+      // Split-Screen Dragging
+      let draggingSplit = false;
+      function moveSplit(clientX) {
+        if (!state.splitMode) return;
+        const rect = els.canvasStage.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        state.splitPercent = pct;
+        els.splitDivider.style.left = `${pct}%`;
+        els.beforeClipLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      }
+
+      els.canvasStage.addEventListener('pointerdown', e => {
+        if (!state.splitMode) return;
+        draggingSplit = true;
+        els.canvasStage.setPointerCapture(e.pointerId);
+        moveSplit(e.clientX);
+      });
+      els.canvasStage.addEventListener('pointermove', e => { if (draggingSplit) moveSplit(e.clientX); });
+      els.canvasStage.addEventListener('pointerup', e => {
+        if (draggingSplit) {
+          draggingSplit = false;
+          els.canvasStage.releasePointerCapture(e.pointerId);
+        }
+      });
+
+      // Dockbar Sliding Pill Navigation
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const tab = btn.dataset.tab;
+          els.dockIndicator.style.transform = `translateX(${idx * 100}%)`;
+
+          document.querySelectorAll('.dock-btn').forEach(b => {
+            b.classList.remove('font-extrabold', 'text-white');
+            b.classList.add('font-semibold', 'text-white/70');
+          });
+          btn.classList.add('font-extrabold', 'text-white');
+          btn.classList.remove('font-semibold', 'text-white/70');
+
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`panel-${tab}`).classList.remove('hidden');
+        });
+      });
+
+      // Bind Sliders & Presets
+      els.btnAutoAi.addEventListener('click', runAutoAIEnhance);
+
+      const presets = {
+        crystal:  { sharpness: 52, hdr: 24, denoise: 18, brightness: 4, contrast: 16, saturation: 10, warmth: 0 },
+        vivid:    { sharpness: 48, hdr: 38, denoise: 15, brightness: 6, contrast: 22, saturation: 28, warmth: 6 },
+        portrait: { sharpness: 28, hdr: 22, denoise: 42, brightness: 6, contrast: 8, saturation: 8, warmth: 8 },
+        cinema:   { sharpness: 45, hdr: 30, denoise: 20, brightness: -4, contrast: 24, saturation: -8, warmth: -10 }
+      };
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.preset];
+          if (!p) return;
+          Object.assign(state, p);
+          syncSliders();
+          requestRender();
+          showToast(`Preset ${btn.textContent} diterapkan`);
+        });
+      });
+
+      els.ctrlSharpness.addEventListener('input', e => {
+        state.sharpness = Number(e.target.value);
+        els.valSharpness.textContent = `${state.sharpness}%`;
+        requestRender();
+      });
+      els.ctrlHdr.addEventListener('input', e => {
+        state.hdr = Number(e.target.value);
+        els.valHdr.textContent = `${state.hdr}%`;
+        requestRender();
+      });
+      els.ctrlDenoise.addEventListener('input', e => {
+        state.denoise = Number(e.target.value);
+        els.valDenoise.textContent = `${state.denoise}%`;
+        requestRender();
+      });
+      els.ctrlBrightness.addEventListener('input', e => {
+        state.brightness = Number(e.target.value);
+        els.valBrightness.textContent = state.brightness > 0 ? `+${state.brightness}` : state.brightness;
+        requestRender();
+      });
+      els.ctrlContrast.addEventListener('input', e => {
+        state.contrast = Number(e.target.value);
+        els.valContrast.textContent = state.contrast > 0 ? `+${state.contrast}` : state.contrast;
+        requestRender();
+      });
+      els.ctrlSaturation.addEventListener('input', e => {
+        state.saturation = Number(e.target.value);
+        els.valSaturation.textContent = state.saturation > 0 ? `+${state.saturation}` : state.saturation;
+        requestRender();
+      });
+      els.ctrlWarmth.addEventListener('input', e => {
+        state.warmth = Number(e.target.value);
+        els.valWarmth.textContent = state.warmth > 0 ? `+${state.warmth}` : state.warmth;
+        requestRender();
+      });
+
+      els.btnResetEnhance.addEventListener('click', () => {
+        state.sharpness = 0; state.hdr = 0; state.denoise = 0;
+        state.brightness = 0; state.contrast = 0; state.saturation = 0; state.warmth = 0;
+        syncSliders();
+        requestRender();
+        showToast('Semua filter direset ke 0');
+      });
+
+      // Upscale & FPS Buttons
+      document.querySelectorAll('.scale-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.upscale = Number(btn.dataset.scale);
+          document.querySelectorAll('.scale-btn').forEach(b => {
+            b.classList.remove('liquid-pill-active');
+            b.classList.add('liquid-pill', 'text-white');
+          });
+          btn.classList.add('liquid-pill-active');
+          btn.classList.remove('liquid-pill', 'text-white');
+          updateStageGeometry();
+          showToast(`Target resolusi: ${btn.textContent}`);
+        });
+      });
+
+      document.querySelectorAll('.fps-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.videoFps = Number(btn.dataset.fps);
+          document.querySelectorAll('.fps-btn').forEach(b => {
+            b.classList.remove('liquid-pill-active');
+            b.classList.add('liquid-pill', 'text-white');
+          });
+          btn.classList.add('liquid-pill-active');
+          btn.classList.remove('liquid-pill', 'text-white');
+        });
+      });
+
+      els.btnExportNow.addEventListener('click', exportMedia);
+
+      // Video Player Controls
+      els.btnPlayPause.addEventListener('click', () => {
+        if (els.sourceVideo.paused) {
+          els.sourceVideo.play();
+          els.iconPlay.classList.add('hidden');
+          els.iconPause.classList.remove('hidden');
+          startVideoLoop();
+        } else {
+          els.sourceVideo.pause();
+          els.iconPlay.classList.remove('hidden');
+          els.iconPause.classList.add('hidden');
+        }
+      });
+
+      els.videoSeek.addEventListener('input', e => {
+        if (!els.sourceVideo.duration) return;
+        els.sourceVideo.currentTime = (Number(e.target.value) / 100) * els.sourceVideo.duration;
+        processCanvasFrame(els.sourceVideo, els.enhancedCanvas, ctxEnhanced, els.originalCanvas, ctxOriginal, false);
+      });
+
+      els.btnMute.addEventListener('click', () => {
+        els.sourceVideo.muted = !els.sourceVideo.muted;
+        els.iconMuted.classList.toggle('hidden', !els.sourceVideo.muted);
+        els.iconUnmuted.classList.toggle('hidden', els.sourceVideo.muted);
+      });
+
+      // Settings Controls
+      document.querySelectorAll('.glasstheme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.glassTheme = btn.dataset.glasstheme;
+          applyGlassSettings();
+        });
+      });
+
+      els.ctrlGlassBlur.addEventListener('input', e => {
+        state.glassBlur = Number(e.target.value);
+        applyGlassSettings();
+      });
+
+      els.setSplitMode.addEventListener('change', e => {
+        state.splitMode = e.target.checked;
+        applyGlassSettings();
+      });
+
+      els.setHudBadge.addEventListener('change', e => {
+        state.showHudBadge = e.target.checked;
+        applyGlassSettings();
+      });
+
+      document.querySelectorAll('.imgfmt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.imageFormat = btn.dataset.imgfmt;
+          document.querySelectorAll('.imgfmt-btn').forEach(b => {
+            b.classList.remove('liquid-pill-active');
+            b.classList.add('liquid-pill', 'text-white');
+          });
+          btn.classList.add('liquid-pill-active');
+          btn.classList.remove('liquid-pill', 'text-white');
+        });
+      });
+
+      els.btnResetAll.addEventListener('click', () => {
+        Object.assign(state, {
+          sharpness: 40, denoise: 15, hdr: 20,
+          brightness: 0, contrast: 12, saturation: 10, warmth: 0,
+          upscale: 2, videoFps: 30, imageFormat: 'image/png',
+          glassTheme: 'aurora', glassBlur: 28, splitMode: true, showHudBadge: true
+        });
+        syncSliders();
+        applyGlassSettings();
+        requestRender();
+        showToast('Semua pengaturan kembali ke default');
+      });
+
+      // Upload & Drag-Drop Triggers
+      els.mediaInput.addEventListener('change', e => {
+        if (e.target.files && e.target.files[0]) handleFileLoad(e.target.files[0]);
+      });
+      els.btnTriggerUpload.addEventListener('click', () => els.mediaInput.click());
+      els.emptyDropzone.addEventListener('click', e => {
+        if (e.target !== els.btnLoadSample) els.mediaInput.click();
+      });
+      els.emptyDropzone.addEventListener('dragover', e => e.preventDefault());
+      els.emptyDropzone.addEventListener('drop', e => {
+        e.preventDefault();
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileLoad(e.dataTransfer.files[0]);
+      });
+      els.btnLoadSample.addEventListener('click', e => {
+        e.stopPropagation();
+        loadProceduralSample();
+      });
+
+      window.addEventListener('resize', () => { if (state.mediaType) updateStageGeometry(); });
+
+      window.addEventListener('load', () => {
+        loadSavedGlassSettings();
+        syncSliders();
+      });
+    })();
+  </script>
+</body>
+</html>
